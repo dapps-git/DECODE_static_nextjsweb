@@ -141,7 +141,7 @@ export default function HomePage() {
   const phoneNumber = '+919567386024';
   const displayPhone = '+91 95673 86024';
   const locationUrl = 'https://maps.google.com/?q=11.239908,76.172821';
-  const instagramUrl = 'https://www.instagram.com/de_code71?stkn=MTV3aWN3Z3kwb3Vzbw%3D%3D&utm_source=qr';
+  const instagramUrl = 'https://www.instagram.com/decode_autohub?jplx=MTV3aWN3Z3kwb3Vzbw%3D%3D&utm_source=qr';
 
   const brands = [
     { name: 'BMW', origin: 'Bavaria, Germany' },
@@ -1005,6 +1005,28 @@ export default function HomePage() {
                       </div>
                     </div>
                   </div>
+
+                  <div className="location-detail-item">
+                    <div className="location-icon-box">
+                      <Instagram size={20} />
+                    </div>
+                    <div>
+                      <div className="detail-label">Instagram Hub</div>
+                      <div className="detail-value">
+                        <a
+                          href={instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: 'var(--red-bright)', fontWeight: 600 }}
+                        >
+                          @decode_autohub
+                        </a>
+                      </div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                        Follow our daily diagnostic cases &amp; updates
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1101,8 +1123,9 @@ export default function HomePage() {
                 </div>
                 <div>
                   <strong style={{ color: '#ffffff' }}>Instagram:</strong><br />
-                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#e5e7eb', fontWeight: 500 }}>
-                    @de_code71
+                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#e5e7eb', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <Instagram size={13} style={{ color: 'var(--red-bright)' }} />
+                    @decode_autohub
                   </a>
                 </div>
               </div>
