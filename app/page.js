@@ -17,6 +17,7 @@ import {
   ExternalLink,
   Menu,
   X,
+  ChevronLeft,
   ChevronRight,
   Car,
   Sliders,
@@ -99,9 +100,23 @@ function parseCustomerParts(partsData) {
     .filter(Boolean);
 }
 
+const GALLERY_IMAGES = [
+  { src: '/gallery/gallery-01.jpg', alt: 'BMW at DECODE Auto Diagnosing Hub' },
+  { src: '/gallery/gallery-02.jpg', alt: 'BMW side view at DECODE workshop' },
+  { src: '/gallery/gallery-03.jpg', alt: 'Mercedes CLA at DECODE workshop' },
+  { src: '/gallery/gallery-04.jpg', alt: 'Mercedes GLC at DECODE Auto Hub' },
+  { src: '/gallery/gallery-05.jpg', alt: 'MINI Cooper detailing at DECODE' },
+  { src: '/gallery/gallery-06.jpg', alt: 'Mercedes engine bay inspection' },
+  { src: '/gallery/gallery-07.jpg', alt: 'Mercedes GLS and BMW at DECODE' },
+  { src: '/gallery/gallery-08.jpg', alt: 'BMW engine diagnostic in workshop' },
+  { src: '/gallery/gallery-09.jpg', alt: 'Mercedes GLC at DECODE facility' },
+  { src: '/gallery/gallery-10.jpg', alt: 'BMW M-Sport brake service with OEM parts' },
+];
+
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAllGallery, setShowAllGallery] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const [scrolled, setScrolled] = useState(false);
 
   // Check Car Tracker States
@@ -138,6 +153,17 @@ export default function HomePage() {
       animElements.forEach((el) => observer.unobserve(el));
     };
   }, []);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+      if (e.key === 'ArrowLeft') setLightboxIndex((prev) => (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex]);
 
   const phoneNumber = '+919567386024';
   const displayPhone = '+91 95673 86024';
@@ -953,19 +979,17 @@ export default function HomePage() {
             </p>
           </div>
           <div className="gallery-grid">
-            {[
-              { src: '/gallery/gallery-01.jpg', alt: 'BMW at DECODE Auto Diagnosing Hub' },
-              { src: '/gallery/gallery-02.jpg', alt: 'BMW side view at DECODE workshop' },
-              { src: '/gallery/gallery-03.jpg', alt: 'Mercedes CLA at DECODE workshop' },
-              { src: '/gallery/gallery-04.jpg', alt: 'Mercedes GLC at DECODE Auto Hub' },
-              { src: '/gallery/gallery-05.jpg', alt: 'MINI Cooper detailing at DECODE' },
-              { src: '/gallery/gallery-06.jpg', alt: 'Mercedes engine bay inspection' },
-              { src: '/gallery/gallery-07.jpg', alt: 'Mercedes GLS and BMW at DECODE' },
-              { src: '/gallery/gallery-08.jpg', alt: 'BMW engine diagnostic in workshop' },
-              { src: '/gallery/gallery-09.jpg', alt: 'Mercedes GLC at DECODE facility' },
-              { src: '/gallery/gallery-10.jpg', alt: 'BMW M-Sport brake service with OEM parts' },
-            ].slice(0, showAllGallery ? 10 : 4).map((img, idx) => (
-              <div key={idx} className="gallery-item">
+            {GALLERY_IMAGES.slice(0, showAllGallery ? GALLERY_IMAGES.length : 4).map((img, idx) => (
+              <div
+                key={idx}
+                className="gallery-item"
+                onClick={() => setLightboxIndex(idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') setLightboxIndex(idx);
+                }}
+              >
                 <img src={img.src} alt={img.alt} loading="lazy" className="gallery-img" />
               </div>
             ))}
@@ -981,6 +1005,49 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Gallery Full-View Lightbox */}
+      {lightboxIndex !== null && (
+        <div className="gallery-lightbox" onClick={() => setLightboxIndex(null)}>
+          <button
+            className="gallery-lightbox-close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close full view"
+          >
+            <X size={24} />
+          </button>
+          <button
+            className="gallery-lightbox-nav gallery-lightbox-prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((lightboxIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+            }}
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={28} />
+          </button>
+          <div className="gallery-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={GALLERY_IMAGES[lightboxIndex].src}
+              alt={GALLERY_IMAGES[lightboxIndex].alt}
+              className="gallery-lightbox-img"
+            />
+            <div className="gallery-lightbox-counter">
+              {lightboxIndex + 1} / {GALLERY_IMAGES.length}
+            </div>
+          </div>
+          <button
+            className="gallery-lightbox-nav gallery-lightbox-next"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((lightboxIndex + 1) % GALLERY_IMAGES.length);
+            }}
+            aria-label="Next photo"
+          >
+            <ChevronRight size={28} />
+          </button>
+        </div>
+      )}
 
       {/* Location & Interactive Map Section */}
       <section className="section location-section scroll-fade" id="location">
