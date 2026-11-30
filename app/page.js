@@ -439,6 +439,7 @@ export default function HomePage() {
             <a href="#specialties" className="nav-link">Specialties</a>
             <a href="#services" className="nav-link">Services</a>
             <a href="#workshop" className="nav-link">Workshop</a>
+            <a href="#gallery" className="nav-link">Gallery</a>
             <a href="#location" className="nav-link">Contact</a>
           </nav>
 
@@ -500,6 +501,7 @@ export default function HomePage() {
             <a href="#specialties" onClick={() => setMobileMenuOpen(false)}>Specialties</a>
             <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
             <a href="#workshop" onClick={() => setMobileMenuOpen(false)}>The Workshop</a>
+            <a href="#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</a>
             <a href="#location" onClick={() => setMobileMenuOpen(false)}>Contact</a>
             <a
               href={`tel:${phoneNumber}`}
@@ -934,6 +936,47 @@ export default function HomePage() {
                 className="workshop-img"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GALLERY SECTION */}
+      <section className="section gallery-section scroll-fade" id="gallery">
+        <div className="container">
+          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
+            <h2 className="section-title">
+              Work in <span className="text-gradient-red">Action</span>
+            </h2>
+            <p className="section-desc" style={{ margin: '0 auto' }}>
+              A glimpse into DECODE Auto Diagnosing Hub — where precision meets passion.
+            </p>
+          </div>
+          <div className="gallery-grid">
+            {[
+              { src: '/gallery/gallery-01.jpg', alt: 'BMW at DECODE Auto Diagnosing Hub' },
+              { src: '/gallery/gallery-02.jpg', alt: 'BMW side view at DECODE workshop' },
+              { src: '/gallery/gallery-03.jpg', alt: 'Mercedes CLA at DECODE workshop' },
+              { src: '/gallery/gallery-04.jpg', alt: 'Mercedes GLC at DECODE Auto Hub' },
+              { src: '/gallery/gallery-05.jpg', alt: 'MINI Cooper detailing at DECODE' },
+              { src: '/gallery/gallery-06.jpg', alt: 'Mercedes engine bay inspection' },
+              { src: '/gallery/gallery-07.jpg', alt: 'Mercedes GLS and BMW at DECODE' },
+              { src: '/gallery/gallery-08.jpg', alt: 'BMW engine diagnostic in workshop' },
+              { src: '/gallery/gallery-09.jpg', alt: 'Mercedes GLC at DECODE facility' },
+              { src: '/gallery/gallery-10.jpg', alt: 'BMW M-Sport brake service with OEM parts' },
+            ].map((img, idx) => (
+              <div key={idx} className="gallery-item scroll-fade">
+                <img src={img.src} alt={img.alt} loading="lazy" className="gallery-img" />
+                <div className="gallery-overlay">
+                  <span className="gallery-overlay-text">{img.alt}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <Instagram size={16} />
+              <span>Follow on Instagram</span>
+            </a>
           </div>
         </div>
       </section>
