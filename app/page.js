@@ -101,6 +101,7 @@ function parseCustomerParts(partsData) {
 
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showAllGallery, setShowAllGallery] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // Check Car Tracker States
@@ -945,7 +946,7 @@ export default function HomePage() {
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
             <h2 className="section-title">
-              Work in <span className="text-gradient-red">Action</span>
+              Our <span className="text-gradient-red">Gallery</span>
             </h2>
             <p className="section-desc" style={{ margin: '0 auto' }}>
               A glimpse into DECODE Auto Diagnosing Hub — where precision meets passion.
@@ -963,20 +964,20 @@ export default function HomePage() {
               { src: '/gallery/gallery-08.jpg', alt: 'BMW engine diagnostic in workshop' },
               { src: '/gallery/gallery-09.jpg', alt: 'Mercedes GLC at DECODE facility' },
               { src: '/gallery/gallery-10.jpg', alt: 'BMW M-Sport brake service with OEM parts' },
-            ].map((img, idx) => (
-              <div key={idx} className="gallery-item scroll-fade">
+            ].slice(0, showAllGallery ? 10 : 4).map((img, idx) => (
+              <div key={idx} className="gallery-item">
                 <img src={img.src} alt={img.alt} loading="lazy" className="gallery-img" />
-                <div className="gallery-overlay">
-                  <span className="gallery-overlay-text">{img.alt}</span>
-                </div>
               </div>
             ))}
           </div>
-          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              <Instagram size={16} />
-              <span>Follow on Instagram</span>
-            </a>
+          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+            <button
+              onClick={() => setShowAllGallery(!showAllGallery)}
+              className="gallery-view-all-btn"
+            >
+              <span>{showAllGallery ? 'Show Less' : 'View All Photos'}</span>
+              <ChevronRight size={16} className={showAllGallery ? 'gallery-arrow-up' : 'gallery-arrow-right'} />
+            </button>
           </div>
         </div>
       </section>
